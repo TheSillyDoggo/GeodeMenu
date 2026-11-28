@@ -57,6 +57,17 @@ class ShowHitboxesOnDeathTrail : public Module
         }
 };
 
+class ShowHitboxesOnDeathNoclip : public Module
+{
+    public:
+        MODULE_SETUP(ShowHitboxesOnDeathNoclip)
+        {
+            setID("show-hitboxes-on-death/noclip-objects");
+            setDefaultEnabled(false);
+            setPriority(3);
+        }
+};
+
 class HitboxTrail : public Module
 {
     public:

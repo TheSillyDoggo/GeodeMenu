@@ -27,7 +27,9 @@ class HitboxNode : public qolmod::BaseDrawNode
     protected:
         std::vector<PlayerHitboxState> trailStates = {};
         GameObject* onlyObject = nullptr;
+        std::vector<GameObject*> m_noclipDeathObjects = {};
         std::unordered_map<PlayerObject*, bool> playerClicks = {};
+        bool m_enableForAll = false;
 
         cocos2d::CCRect getObjectRect(GameObject* obj);
 
@@ -60,6 +62,7 @@ class HitboxNode : public qolmod::BaseDrawNode
         void resetTrails();
 
         void setOnlyObject(GameObject* go);
+        void addNoclipObject(GameObject* go);
 
         virtual bool init();
         void updateNode();

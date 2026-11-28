@@ -3,6 +3,7 @@
 #include "ShowHitboxes.hpp"
 #include "../Noclip/Hooks.hpp"
 #include "../HitboxUtils.hpp"
+#include "../Noclip/Noclip.hpp"
 
 using namespace geode::prelude;
 
@@ -124,7 +125,16 @@ bool HitboxNode::shouldObjectDraw(GameObject* obj)
     if (onlyObject && obj != onlyObject)
         return false;
 
-    return true;
+    if (!m_noclipDeathObjects.empty() && Noclip::get()->getRealEnabled() && ShowHitboxesOnDeathNoclip::get()->getRealEnabled())
+    {
+        for (auto& obj2 : m_noclipDeathObjects)
+        {
+            if (obj2 == obj)
+                return true;
+        }
+    }
+
+    return m_enableForAll;
 }
 
 bool HitboxNode::shouldFillHitboxes()
@@ -476,23 +486,30 @@ void HitboxNode::updateNode()
 {
     this->clear();
 
-    if (!isVisible())
-        return;
-
     if (auto gjbgl = GJBaseGameLayer::get())
     {
-        forEachObject(gjbgl, [this](GameObject* obj)
+        bool draw = m_enableForAll;
+
+        forEachObject(gjbgl, [&](GameObject* obj)
         {
             if (shouldObjectDraw(obj))
+            {
                 drawObjectHitbox(obj);
+                draw = true;
+            }
         });
 
-        drawPlayerTrails();
-        drawPlayerHitbox(gjbgl->m_player1);
+        if (draw)
+        {
+            drawPlayerTrails();
+            drawPlayerHitbox(gjbgl->m_player1);
 
-        if (gjbgl->m_player2 && gjbgl->m_player2->isRunning())
-            drawPlayerHitbox(gjbgl->m_player2);
+            if (gjbgl->m_player2 && gjbgl->m_player2->isRunning())
+                drawPlayerHitbox(gjbgl->m_player2);
+        }
     }
+
+    m_noclipDeathObjects.clear();
 }
 
 void HitboxNode::forEachObject(GJBaseGameLayer* game, const std::function<void(GameObject*)>& callback)
@@ -545,6 +562,12 @@ void HitboxNode::setOnlyObject(GameObject* go)
     this->onlyObject = go;
 }
 
+void HitboxNode::addNoclipObject(GameObject* go)
+{
+    if (go)
+        m_noclipDeathObjects.push_back(go);
+}
+
 bool HitboxNode::drawCircle(cocos2d::CCPoint const& center, float radius, cocos2d::_ccColor4F const& fillColor, float borderWidth, cocos2d::_ccColor4F const& borderColor, unsigned int segments)
 {
     segments = 120;
@@ -590,7 +613,7 @@ void HitboxNode::redraw()
     auto dd = gjbgl->m_isDebugDrawEnabled;
     gjbgl->m_debugDrawNode->setVisible(gjbgl->m_isEditor);
 
-    setVisible(HitboxUtils::shouldHitboxesBeVisible() || (ShowHitboxesOnDeath::get()->getRealEnabled() ? gjbgl->m_player1->m_isDead : false) || ShowHitboxes::get()->getRealEnabled());
+    m_enableForAll = HitboxUtils::shouldHitboxesBeVisible() || (ShowHitboxesOnDeath::get()->getRealEnabled() ? gjbgl->m_player1->m_isDead : false) || ShowHitboxes::get()->getRealEnabled();
 
     if (ShowHitboxesOnDeathDeathObjOnly::get()->getRealEnabled() && (gjbgl->m_player1->m_isDead || (gjbgl->m_player2 && gjbgl->m_player2->m_isDead)))
     {

@@ -4,6 +4,7 @@
 #include <Button.hpp>
 #include <Utils.hpp>
 #include <BetterAlertLayer.hpp>
+#include <LocalisationManager.hpp>
 
 using namespace geode::prelude;
 using namespace qolmod;
@@ -128,9 +129,11 @@ CCMenu* SetupRangeUI::createModeMenu()
     menu->setLayout(AxisLayout::create()->setGap(4.5f));
     menu->setScale(0.65f);
 
-    m_modeBtns[ModRangeMode::Disabled] = qolmod::Button::create(BetterButtonSprite::create(ccp(106, 28), "Disabled", "bigFont.fnt", "GJ_button_05.png"), this, menu_selector(SetupRangeUI::onMode));
-    m_modeBtns[ModRangeMode::Global] = qolmod::Button::create(BetterButtonSprite::create(ccp(106, 28), "Global", "bigFont.fnt", "GJ_button_05.png"), this, menu_selector(SetupRangeUI::onMode));
-    m_modeBtns[ModRangeMode::PerLevel] = qolmod::Button::create(BetterButtonSprite::create(ccp(106, 28), "Per-Level", "bigFont.fnt", "GJ_button_05.png"), this, menu_selector(SetupRangeUI::onMode));
+    auto lm = LocalisationManager::get();
+
+    m_modeBtns[ModRangeMode::Disabled] = qolmod::Button::create(BetterButtonSprite::create(ccp(106, 28), lm->getLocalisedString("edit-range-ui/disabled-tab"), "bigFont.fnt", "GJ_button_05.png"), this, menu_selector(SetupRangeUI::onMode));
+    m_modeBtns[ModRangeMode::Global] = qolmod::Button::create(BetterButtonSprite::create(ccp(106, 28), lm->getLocalisedString("edit-range-ui/global-tab"), "bigFont.fnt", "GJ_button_05.png"), this, menu_selector(SetupRangeUI::onMode));
+    m_modeBtns[ModRangeMode::PerLevel] = qolmod::Button::create(BetterButtonSprite::create(ccp(106, 28), lm->getLocalisedString("edit-range-ui/perlevel-tab"), "bigFont.fnt", "GJ_button_05.png"), this, menu_selector(SetupRangeUI::onMode));
 
     m_modeBtns[ModRangeMode::Disabled]->m_scaleMultiplier = 1.1f;
     m_modeBtns[ModRangeMode::Global]->m_scaleMultiplier = 1.1f;

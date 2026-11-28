@@ -2,6 +2,7 @@
 #include "../../../Labels/Nodes/LabelContainerLayer.hpp"
 #include <Geode/modify/PlayerObject.hpp>
 #include "Noclip.hpp"
+#include "../Hitboxes/Hooks.hpp"
 #include "../ShowTrajectory/TrajectoryNode.hpp"
 #include <LayerColor.hpp>
 
@@ -162,6 +163,7 @@ class $modify (PlayLayer)
         NOCLIP_BASE()->m_fields->hasDiedThisAttempt = true;
 
         NOCLIP_BASE()->playerDied(p0 == m_player1 ? NoclipPlayerSelector::Player1 : NoclipPlayerSelector::Player2);
+        modify_cast<HitboxBaseGameLayer*, GJBaseGameLayer*>(this)->m_fields->node->addNoclipObject(p1);
 
         if (NoclipTintOnDeath::get()->getRealEnabled())
         {
@@ -194,6 +196,7 @@ class $modify (PlayerObject)
         if (PlayLayer::get())
         {
             base_cast<NoclipBaseGameLayer*>(PlayLayer::get())->m_fields->deathObject = object;
+            // base_cast<HitboxBaseGameLayer*>(PlayLayer::get())->m_fields->node->addNoclipObject(object);
         }
 
         return PlayerObject::collidedWithObjectInternal(dt, object, rect, skipCheck);
@@ -273,7 +276,10 @@ void NoclipEditorLayer::playerTookDamage(PlayerObject* player)
     if (Noclip::get()->getRealEnabled())
     {
         if (!NOCLIP_BASE()->shouldPlayerRegularDie(player, nullptr))
+        {
+            NOCLIP_BASE()->playerDied(player == m_player1 ? NoclipPlayerSelector::Player1 : NoclipPlayerSelector::Player2);
             return;
+        }
     }
 
     LevelEditorLayer::playerTookDamage(player);

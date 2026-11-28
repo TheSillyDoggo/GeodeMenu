@@ -32,6 +32,7 @@ SUBMIT_OPTION(HitboxTrail, HitboxTrailOpacity);
 
 SUBMIT_OPTION(ShowHitboxesOnDeath, ShowHitboxesOnDeathDeathObjOnly);
 SUBMIT_OPTION(ShowHitboxesOnDeath, ShowHitboxesOnDeathTrail);
+SUBMIT_OPTION(ShowHitboxesOnDeath, ShowHitboxesOnDeathNoclip);
 
 void ShowHitboxes::onToggle()
 {

@@ -5,6 +5,11 @@
 -- Option to be visible only in practice mode
 -- More Supported shapes and colours
 
+# 3.0.0-beta.4
+
+- Added Show Hitboxes On Death Noclip Objects
+- Fixed Hitboxes displaying over Editor UI
+
 # 3.0.0-beta.3
 
 - Added Best In Percentage hide from startpos

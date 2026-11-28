@@ -14,7 +14,7 @@ bool HitboxBaseGameLayer::init()
     m_fields->node = HitboxNode::create();
     m_fields->node->setZOrder(2);
 
-    this->insertBefore(m_fields->node, m_uiLayer);
+    this->addChild(m_fields->node);
     return true;
 }
 
