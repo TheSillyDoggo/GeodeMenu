@@ -5,6 +5,12 @@
 -- Option to be visible only in practice mode
 -- More Supported shapes and colours
 
+# 3.0.0-beta.5
+
+- Fixed Startpos Switcher Keybinds not working
+- Fixed Hitboxes not showing with Bismuth installed
+- Fixed Own Profile always having glow enabled
+
 # 3.0.0-beta.4
 
 - Added Show Hitboxes On Death Noclip Objects

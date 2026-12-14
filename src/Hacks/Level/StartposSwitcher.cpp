@@ -73,11 +73,35 @@ class StartposSwitcherOpacity : public FloatSliderModule
         }
 };
 
+class StartposSwitcherKeybinds : public ButtonModule
+{
+    public:
+        MODULE_SETUP(StartposSwitcherKeybinds)
+        {
+            setID("startpos-switcher/show-keybinds");
+            setPriority(6);
+        }
+
+        virtual void onClick()
+        {
+            auto kbl = KeybindingsLayer::create(nullptr);
+            // search
+            kbl->showTab(5);
+            if (kbl->m_searchInput)
+            {
+                kbl->m_searchInput->setString("Start Pos:");
+                kbl->textChanged(kbl->m_searchInput);
+            }
+            kbl->show();
+        }
+};
+
 SUBMIT_HACK(StartposSwitcher);
 SUBMIT_OPTION(StartposSwitcher, StartposSwitcherLayout);
 SUBMIT_OPTION(StartposSwitcher, StartposSwitcherPercentage);
 SUBMIT_OPTION(StartposSwitcher, StartposSwitcherShowName);
 SUBMIT_OPTION(StartposSwitcher, StartposSwitcherOpacity);
+SUBMIT_OPTION(StartposSwitcher, StartposSwitcherKeybinds);
 
 class $modify (StartposPlayLayer, PlayLayer)
 {
@@ -109,5 +133,49 @@ class $modify (StartposPlayLayer, PlayLayer)
             m_fields->ui->regularOpacity = StartposSwitcherOpacity::get()->getValue();
             m_fields->ui->updateUI();
         }
+    }
+};
+
+class $modify (StartposUILayer, UILayer)
+{
+    virtual bool handleAction(int action, bool down, double timestamp)
+    {
+        auto ret = UILayer::handleAction(action, down, timestamp);
+
+        auto canRestart = [&] {
+            auto playLayer = PlayLayer::get();
+            return playLayer && !playLayer->m_levelEndAnimationStarted && !playLayer->m_hasCompletedLevel
+                && m_pauseBtn->isEnabled();
+        };
+
+        // condition for gd to skip its processing
+        if (!down || m_editorMode || !canRestart())
+        {
+            auto spl = static_cast<StartposPlayLayer*>(PlayLayer::get())->m_fields->ui;
+
+            if (canRestart() && spl->isVisible())
+            {                
+                switch (action)
+                {
+                    case 10016/*KeybindAction::StartPosPrevious*/: {
+                        spl->switchBy(-1);
+                        return true;
+                    }
+                    case 10017/*KeybindAction::StartPosNext*/: {
+                        spl->switchBy(1);
+                        return true;
+                    }
+                    case 10018/*KeybindAction::StartPosNone*/: {
+                        spl->switchBy(0);
+                        return true;
+                    }
+                    
+                    default:
+                        break;
+                }
+            }
+        }
+
+        return ret;
     }
 };

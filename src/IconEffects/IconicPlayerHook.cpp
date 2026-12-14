@@ -57,7 +57,7 @@ void IconicPlayerHook::update(float dt)
         {
             simple->setColor(config->getPrimary());
             simple->setSecondColor(config->getSecondary());
-            simple->setGlowOutline(config->getGlow());
+            simple->enableCustomGlowColor(config->getGlow());
             
             // alpha::fine_outline::setOutlineColor(simple, config->getFineOutline());
         }

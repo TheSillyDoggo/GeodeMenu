@@ -32,6 +32,7 @@ class StartposSwitcherUI : public CCMenu, public cocos2d::CCActionTweenDelegate
         void updateUI();
         void onSwitchBtn(CCObject* sender);
         float getPercentForObject(GameObject* go);
+        void switchBy(int i);
 
         void runOpacityAction();
 

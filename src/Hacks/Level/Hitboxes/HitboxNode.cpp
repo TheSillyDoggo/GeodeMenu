@@ -110,13 +110,17 @@ cocos2d::ccColor3B HitboxNode::colourForType(HitboxColourType colour)
 
 bool HitboxNode::shouldObjectDraw(GameObject* obj)
 {
+    static bool bismuthInstalled = []{
+        return Loader::get()->getLoadedMod("iliashdz.bismuth");
+    }();
+
     if (obj->m_isDecoration || obj->m_isDecoration2)
         return false;
 
     if (objTypeMatchesAny(obj, { GameObjectType::EnterEffectObject }))
         return false;
 
-    if (obj->m_unk3ee)
+    if (!bismuthInstalled && obj->m_unk3ee)
         return false;
 
     if (getObjectColour(obj) == HitboxColourType::Unk)

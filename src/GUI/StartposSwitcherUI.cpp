@@ -71,10 +71,15 @@ bool StartposSwitcherUI::init()
 
 void StartposSwitcherUI::onSwitchBtn(CCObject* sender)
 {
+    switchBy(sender->getTag());
+}
+
+void StartposSwitcherUI::switchBy(int i)
+{
     CCObject* newObj = nullptr;
     int index = gameLayer->m_startPosObjects->indexOfObject(gameLayer->m_startPosObject);
 
-    switch (sender->getTag())
+    switch (i)
     {
         case -1: {
             if (!gameLayer->m_startPosObject)
