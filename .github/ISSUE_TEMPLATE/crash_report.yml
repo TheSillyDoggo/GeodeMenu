@@ -17,6 +17,6 @@ body:
   - type: textarea
     attributes:
       label: Crash Log
-      description: "Go to steamapps\\common\\Geometry Dash\\geode\\crashlogs and paste your crashlog here in full."
+      description: "Highly recommended! Go to steamapps\\common\\Geometry Dash\\geode\\crashlogs and paste your crashlog here in full."
     validations:
-      required: true
+      required: false
