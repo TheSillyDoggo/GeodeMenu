@@ -1,0 +1,17 @@
+name: Feature Request
+description: "Submit a feature request to suggest adding a new feature, or reintroducing an old feature."
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    attributes:
+      label: Category
+      description: What area does this feature request pertain to?
+      options: [Other, Visuals, Mods, Config]
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: Describe the Request
+      description: What do you want to see added to QOLMod?
+    validations:
+      required: true
