@@ -142,36 +142,39 @@ class $modify (StartposUILayer, UILayer)
     {
         auto ret = UILayer::handleAction(action, down, timestamp);
 
-        auto canRestart = [&] {
-            auto playLayer = PlayLayer::get();
-            return playLayer && !playLayer->m_levelEndAnimationStarted && !playLayer->m_hasCompletedLevel
-                && m_pauseBtn->isEnabled();
-        };
-
-        // condition for gd to skip its processing
-        if (!down || m_editorMode || !canRestart())
+        if (PlayLayer::get())
         {
-            auto spl = static_cast<StartposPlayLayer*>(PlayLayer::get())->m_fields->ui;
+            auto canRestart = [&] {
+                auto playLayer = PlayLayer::get();
+                return playLayer && !playLayer->m_levelEndAnimationStarted && !playLayer->m_hasCompletedLevel
+                    && m_pauseBtn->isEnabled();
+            };
 
-            if (canRestart() && spl->isVisible())
-            {                
-                switch (action)
-                {
-                    case 10016/*KeybindAction::StartPosPrevious*/: {
-                        spl->switchBy(-1);
-                        return true;
+            // condition for gd to skip its processing
+            if (!down || m_editorMode || !canRestart())
+            {
+                auto spl = static_cast<StartposPlayLayer*>(PlayLayer::get())->m_fields->ui;
+
+                if (canRestart() && spl->isVisible())
+                {                
+                    switch (action)
+                    {
+                        case 10016/*KeybindAction::StartPosPrevious*/: {
+                            spl->switchBy(-1);
+                            return true;
+                        }
+                        case 10017/*KeybindAction::StartPosNext*/: {
+                            spl->switchBy(1);
+                            return true;
+                        }
+                        case 10018/*KeybindAction::StartPosNone*/: {
+                            spl->switchBy(0);
+                            return true;
+                        }
+                        
+                        default:
+                            break;
                     }
-                    case 10017/*KeybindAction::StartPosNext*/: {
-                        spl->switchBy(1);
-                        return true;
-                    }
-                    case 10018/*KeybindAction::StartPosNone*/: {
-                        spl->switchBy(0);
-                        return true;
-                    }
-                    
-                    default:
-                        break;
                 }
             }
         }

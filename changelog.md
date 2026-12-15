@@ -5,6 +5,10 @@
 -- Option to be visible only in practice mode
 -- More Supported shapes and colours
 
+# 3.0.0-beta.6
+
+- Fixed crash pressing any buttons in the editor
+
 # 3.0.0-beta.5
 
 - Fixed Startpos Switcher Keybinds not working
