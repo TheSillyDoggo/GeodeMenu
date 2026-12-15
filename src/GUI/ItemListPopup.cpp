@@ -61,6 +61,13 @@ void ItemListPopup::addItem(const std::string& sprite, const std::string& text, 
 
     if (callback)
     {
+        auto spr = CCSprite::createWithSpriteFrameName("button.png"_spr);
+        spr->setID("click-indicator"_spr);
+        spr->setAnchorPoint(ccp(1, 0));
+        spr->setZOrder(67);
+        spr->setScale(0.65f);
+        container->addChildAtPosition(spr, Anchor::BottomRight, ccp(-2.5f, 2.5f));
+
         auto btn = qolmod::Button::create(container, this, menu_selector(ItemListPopup::onItemClicked));
         btn->setCallbacks(
             [this, container]{selectColour(container);},
@@ -85,7 +92,7 @@ void ItemListPopup::updateSize()
     m_contentMenu->updateLayout();
     m_scrollLayer->m_contentLayer->setContentSize(m_contentMenu->getContentSize());
 
-    m_mainLayer->setContentHeight(std::min<float>(m_scrollLayer->m_contentLayer->getContentHeight() + 100, 230));
+    m_mainLayer->setContentHeight(std::min<float>(m_scrollLayer->m_contentLayer->getContentHeight() + 100, 270));
     m_mainLayer->updateLayout();
 
     m_scrollLayer->setContentHeight(m_mainLayer->getContentHeight() - 100);
@@ -111,6 +118,9 @@ void ItemListPopup::selectColour(cocos2d::CCNode* container)
 {
     if (auto spr = container->getChildByType<CCSprite>())
         spr->setColor(ccc3(150, 150, 150));
+
+    if (auto spr = static_cast<CCSprite*>(container->getChildByID("click-indicator"_spr)))
+        spr->setColor(ccc3(150, 150, 150));
         
     container->getChildByType<AdvLabelBMFont>()->setColor(ccc3(150, 150, 150));
 }
@@ -118,6 +128,9 @@ void ItemListPopup::selectColour(cocos2d::CCNode* container)
 void ItemListPopup::deselectColour(cocos2d::CCNode* container)
 {
     if (auto spr = container->getChildByType<CCSprite>())
+        spr->setColor(ccWHITE);
+
+    if (auto spr = static_cast<CCSprite*>(container->getChildByID("click-indicator"_spr)))
         spr->setColor(ccWHITE);
 
     container->getChildByType<AdvLabelBMFont>()->setColor(ccWHITE);
