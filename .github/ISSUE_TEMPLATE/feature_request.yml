@@ -1,5 +1,5 @@
 name: Feature Request
-description: "Submit a feature request to suggest adding a new feature, or reintroducing an old feature."
+description: "Submit a feature request to suggest adding a new feature, a change to an existing one, or reintroducing an old feature."
 labels: ["enhancement"]
 body:
   - type: dropdown
