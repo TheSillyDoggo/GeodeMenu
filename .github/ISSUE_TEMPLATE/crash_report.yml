@@ -1,0 +1,22 @@
+name: Crash Report
+description: "Submit a crash report if \"an unhandled exception has occurred.\""
+labels: ["bug", "crash"]
+body:
+  - type: textarea
+    attributes:
+      label: Describe the Crash
+      description: What went wrong, and what was supposed to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How to Reproduce
+      description: What sequence of interactions caused this behavior?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Crash Log
+      description: "Highly recommended because it's very helpful! Go to steamapps\\common\\Geometry Dash\\geode\\crashlogs and paste your crashlog here in full."
+    validations:
+      required: false
