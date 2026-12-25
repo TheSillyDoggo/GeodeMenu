@@ -155,7 +155,7 @@ class $modify (StartposUILayer, UILayer)
             {
                 auto spl = static_cast<StartposPlayLayer*>(PlayLayer::get())->m_fields->ui;
 
-                if (canRestart() && spl->isVisible())
+                if (canRestart() && spl->isVisible() && down)
                 {                
                     switch (action)
                     {

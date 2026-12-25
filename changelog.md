@@ -5,6 +5,11 @@
 -- Option to be visible only in practice mode
 -- More Supported shapes and colours
 
+# 3.0.0-beta.7
+
+- Fixed Startpos Switcher keybinds repeating in editor levels
+- Fixed mod not loading in Geode iOS v6.2.0
+
 # 3.0.0-beta.6
 
 - Fixed crash pressing any buttons in the editor
