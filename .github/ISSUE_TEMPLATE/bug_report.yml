@@ -1,0 +1,35 @@
+name: Bug Report
+description: Submit a bug report if something isn't working properly.
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: Describe the Bug
+      description: What went wrong, and what was supposed to happen instead?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: How to Reproduce
+      description: What sequence of interactions caused this behavior?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: QOLMod Version
+      description: What version of QOLMod was installed when the issue occurred?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Geode Version
+      description: What version of Geode was installed?
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Platform
+      description: What platform were you playing on?
+      options: [Windows, MacOS, iOS, Android]
+    validations:
+      required: false
