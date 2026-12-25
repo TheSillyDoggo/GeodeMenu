@@ -9,6 +9,7 @@
 
 - Fixed Startpos Switcher keybinds repeating in editor levels
 - Fixed mod not loading in Geode iOS v6.2.0
+- Added Ko-fi link to mod about
 
 # 3.0.0-beta.6
 
